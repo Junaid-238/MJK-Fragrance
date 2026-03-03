@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MJK Fragrance | Signature Perfume</title>
+    <meta name="description"
+        content="Discover long-lasting premium fragrances crafted to define your personality. Your scent is your signature.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons (Lucide via unpkg for Vanilla JS) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Welcome Modal -->
+    <div class="modal-overlay" id="welcome-modal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeWelcomeModal()"><i data-lucide="x"></i></button>
+            <h2 class="serif modal-title">Welcome to MJK Fragrance</h2>
+            <p class="modal-text">Experience true luxury. Discover our premium long-lasting signature perfumes tailored
+                to define your identity.</p>
+            <button class="btn-primary" onclick="closeWelcomeModal()">Explore Collection</button>
+        </div>
+    </div>
+
+    <!-- Exit Intent Modal -->
+    <div class="modal-overlay" id="exit-modal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeExitModal()"><i data-lucide="x"></i></button>
+            <h2 class="serif modal-title">Thank You For Visiting!</h2>
+            <p class="modal-text">Before you go, did you know you can get <strong>10% off</strong> your first order? Use
+                code <strong>MJK10</strong> at checkout.</p>
+            <button class="btn-primary" onclick="closeExitModal(); navigateTo('#shop')">Shop Now</button>
+        </div>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="top-bar"
+        style="background-color: var(--bg-footer); color: #fff; text-align: center; padding: 10px; font-size: 0.85rem; letter-spacing: 1px;">
+        Complimentary Shipping on all orders over Rs. 5000
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="header-inner">
+            <!-- Left: Mobile Hamburger -->
+            <button class="menu-toggle" aria-label="Toggle Menu" onclick="toggleMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <!-- Center: Logo -->
+            <a href="#home" class="logo">
+                <span class="logo-main" style="color: #fff !important;">MJK Fragrance</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#shop?category=men">Men</a></li>
+                    <li><a href="#shop?category=women">Women</a></li>
+                    <li><a href="#shop?category=unisex">Unisex</a></li>
+                    <li><a href="#shop?category=bestsellers">Bestsellers</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Right: Icons -->
+            <div class="header-icons">
+                <button aria-label="Search" onclick="toggleSearch()" style="color: #fff !important;"><i
+                        data-lucide="search"></i></button>
+                <div class="wishlist-cart-container">
+                    <button aria-label="Wishlist" onclick="navigateTo('#wishlist')" style="color: #fff !important;"><i
+                            data-lucide="heart"></i><span class="badge" id="wishlist-badge">0</span></button>
+                    <button aria-label="Cart" onclick="toggleCart()" style="color: #fff !important;"><i
+                            data-lucide="shopping-bag"></i><span class="badge" id="cart-badge">0</span></button>
+                </div>
+                <button aria-label="Login" style="color: #fff !important;"><i data-lucide="user"></i></button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav (Hidden by default) -->
+        <nav class="mobile-nav" id="mobile-nav">
+            <button class="close-menu" onclick="toggleMenu()"><i data-lucide="x"></i></button>
+            <ul class="mobile-nav-links">
+                <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+                <li><a href="#shop" onclick="toggleMenu()">Shop All</a></li>
+                <li><a href="#shop?category=men" onclick="toggleMenu()">Men</a></li>
+                <li><a href="#shop?category=women" onclick="toggleMenu()">Women</a></li>
+                <li><a href="#shop?category=unisex" onclick="toggleMenu()">Unisex</a></li>
+                <li><a href="#shop?category=bestsellers" onclick="toggleMenu()">Best Sellers</a></li>
+                <li><a href="#about" onclick="toggleMenu()">About Us</a></li>
+                <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-container">
+            <input type="text" placeholder="Search your signature scent..." id="search-input">
+            <button class="close-search" onclick="toggleSearch()"><i data-lucide="x"></i></button>
+        </div>
+        <div class="search-results" id="search-results"></div>
+    </div>
+
+    <!-- Main Content injected here based on routing -->
+    <main id="app-content">
+        <!-- Content will be injected by script.js -->
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button onclick="toggleCart()"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <!-- Items injected by JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-price">Rs. 0</span>
+            </div>
+            <button class="btn-primary full-width" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <span class="logo-main">MJK Fragrance</span>
+                </a>
+                <p>Where Luxury Meets Identity. Experience long-lasting premium fragrances crafted for modern men and
+                    women in Pakistan.</p>
+                <div class="social-icons">
+                    <a href="#"><i data-lucide="facebook"></i></a>
+                    <a href="#"><i data-lucide="instagram"></i></a>
+                    <a href="#"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                            </svg></i></a><!-- Tiktok Icon -->
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#shop">Shop All</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Customer Support</h4>
+                <ul>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#returns">Return & Refund Policy</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#track-order">Order Tracking</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>Email: support@mjkfragrance.pk</p>
+                <p>Phone: +92 300 1234567</p>
+                <p>WhatsApp: +92 300 1234567</p>
+                <div class="newsletter">
+                    <h5>Subscribe to our Newsletter</h5>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!')">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit" class="btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 MJK Fragrance. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/923001234567" class="whatsapp-btn" target="_blank" aria-label="Chat on WhatsApp">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M12.0005 2.01633C6.48419 2.01633 2.00391 6.49658 2.00391 12.0129C2.00391 13.7844 2.4646 15.4526 3.26629 16.9023L2.00049 21.5273L6.75114 20.2829C8.1691 21.0315 9.79093 21.4643 11.5165 21.4643H11.5204C17.0369 21.4643 21.5173 16.9839 21.5173 11.4674C21.5173 6.94046 19.3444 3.09033 16.0354 0.999863...">
+            </path>
+        </svg>
+        <span>Chat with us</span>
+    </a>
+
+    <!-- Scripts -->
+    <script src="products.js"></script>
+    <script src="views.js"></script>
+    <script src="static_views.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
